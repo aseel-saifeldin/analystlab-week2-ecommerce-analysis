@@ -1,0 +1,234 @@
+# Project Documentation
+## E-commerce Sales Performance and Customer Behaviour Analysis
+**AnalystLab Africa – Week 2 Internship | Track 1: Data Analytics**
+
+## 1. Project Overview
+
+This project analyses the performance of an e-commerce business using the Maven Fuzzy Factory dataset.
+
+The purpose is to understand sales performance, product profitability, website traffic, customer purchasing behaviour, and refunds. The analysis uses Excel, MySQL, and Power BI to transform raw data into useful business insights.
+
+## 2. Tools Used
+
+- **Microsoft Excel:** Initial data inspection and preparation.
+- **MySQL:** Data management, SQL queries, and business analysis.
+- **Power BI:** Data visualisation and interactive dashboard development.
+
+## 3. Data Preparation and Cleaning
+
+Six datasets were used:
+
+- Website Sessions
+- Website Pageviews
+- Orders
+- Order Items
+- Order Item Refunds
+- Products
+
+Initial inspection was performed in Excel. The process included reviewing row and column counts, missing values, duplicate records, key fields, and data formats.
+
+Working tables were then created in MySQL to preserve the original imported tables.
+
+The preparation process included:
+
+- Reviewing primary and foreign key fields.
+- Checking missing values and duplicate records.
+- Reviewing date and time formats.
+- Converting relevant `created_at` fields into DATETIME.
+- Preparing tables for SQL joins and analysis.
+
+The `order_id` field in the Orders dataset contained 32,313 records with no missing or duplicate values in the checks performed.
+
+The `order_item_id` field in the Order Items dataset also had no missing or duplicate values in the checks performed.
+
+Repeated values in non-key columns were not automatically considered duplicate records because they may represent valid business transactions.
+
+## 4. SQL Business Analysis
+
+MySQL was used to answer ten business questions.
+
+### Q1. How many unique orders were placed?
+
+**Result:** 32,313 unique orders.
+
+This provides an overview of the number of orders recorded in the dataset.
+
+### Q2. What was the total product sales revenue?
+
+**Result:** $1,938,509.75.
+
+This represents the sum of product sales prices in the Order Items dataset.
+
+### Q3. Which products generated the highest revenue?
+
+The Original Mr. Fuzzy generated the highest revenue.
+
+The leading product revenue results were:
+
+- The Original Mr. Fuzzy: $1,211,057.74
+- The Forever Love Bear: $347,702.04
+- The Birthday Sugar Panda: $229,260.15
+- The Hudson River Mini Bear: $150,489.82
+
+The analysis identified four products in the available product data.
+
+### Q4. Can sales be analysed by product category?
+
+The Products dataset contains product ID, creation date, and product name. It does not contain a product category or product type field.
+
+Therefore, category-level analysis was not possible using the available data.
+
+### Q5. Which marketing sources generated the most website sessions?
+
+The session counts by identified source were:
+
+- Google Search (gsearch): 351,237
+- Bing Search (bsearch): 71,032
+- Unknown: 39,917
+- Socialbook: 10,685
+
+Google Search was the largest identified traffic source.
+
+### Q6. Which device type generated more website sessions?
+
+- Desktop: 327,027 sessions
+- Mobile: 145,844 sessions
+
+Desktop accounted for the larger share of website sessions.
+
+### Q7. What was the relationship between website sessions and orders?
+
+An initial calculation using total orders divided by total sessions produced approximately 6.83%.
+
+However, this is an order-to-session ratio, not a confirmed session conversion rate. A more accurate conversion rate requires counting distinct sessions that resulted in at least one order.
+
+### Q8. What was the total refund amount?
+
+- Refund records: 1,731
+- Total refund amount: $85,338.69
+
+This highlights the importance of monitoring refunds as part of business performance.
+
+### Q9. How did revenue change over time?
+
+Annual revenue results:
+
+- 2012: $129,274.14
+- 2013: $393,247.87
+- 2014: $1,075,612.19
+- 2015: $340,375.55
+
+2014 recorded the highest annual revenue.
+
+The 2012 and 2015 figures represent partial years in the available dataset.
+
+When monthly revenue was aggregated across all available years, December recorded the highest revenue at $228,380.56, while April recorded the lowest at $112,258.91.
+
+### Q10. What was the Average Order Value (AOV)?
+
+**Result:** $59.99.
+
+AOV was calculated by dividing total product sales revenue by the number of unique orders.
+
+## 5. Power BI Dashboard
+
+The Power BI dashboard contains two pages.
+
+### Page 1: Sales Overview
+
+This page provides an overview of the business's sales performance.
+
+It includes:
+
+- Total Revenue
+- Total Orders
+- Average Order Value
+- Revenue by Year
+- Revenue by Month
+- Orders by Marketing Source
+- Revenue by Product
+
+The page helps users understand overall business performance, revenue trends, and product contributions.
+
+### Page 2: Product Performance and Profitability
+
+This page focuses on product-level performance.
+
+It includes:
+
+- Total Profit
+- Cost of Goods Sold (COGS)
+- Units Sold
+- Total Refunds
+- Monthly Profit Trends
+- Profitability by Product
+- Refund Distribution by Product
+
+The page helps compare product contributions, costs, profit, and refund patterns.
+
+## 6. Key Business Insights
+
+### Insight 1: Revenue Concentration
+
+The Original Mr. Fuzzy generated the highest product revenue, showing that revenue was concentrated around a leading product.
+
+**Recommendation:** Maintain sufficient inventory for the leading product while exploring opportunities to increase sales of other products.
+
+### Insight 2: Marketing Traffic
+
+Google Search generated the largest number of identified website sessions.
+
+**Recommendation:** Continue monitoring search traffic and evaluate marketing performance using orders and revenue, not traffic volume alone.
+
+### Insight 3: Device Usage
+
+Desktop generated more sessions than mobile.
+
+**Recommendation:** Maintain a good desktop shopping experience while checking mobile usability and the mobile purchasing journey.
+
+### Insight 4: Revenue Trends
+
+2014 recorded the highest annual revenue in the available data.
+
+December also recorded the highest revenue when monthly results were aggregated across all years.
+
+**Recommendation:** Investigate the factors behind stronger revenue periods and assess whether seasonal campaigns or customer demand contributed to the results.
+
+### Insight 5: Refunds
+
+The total recorded refund amount was $85,338.69.
+
+**Recommendation:** Monitor refunds by product and investigate possible reasons for higher refund amounts.
+
+### Insight 6: Product Profitability
+
+The dashboard indicates differences in profitability across products.
+
+**Recommendation:** Evaluate products using revenue, cost, profit, and refund measures together rather than relying on revenue alone.
+
+### Insight 7: Conversion Measurement
+
+The initial order-to-session ratio was approximately 6.83%, but it does not represent a confirmed session conversion rate.
+
+**Recommendation:** Calculate conversion using distinct converted sessions to support more reliable marketing performance decisions.
+
+## 7. Data Quality and Analytical Limitations
+
+The following limitations should be considered when interpreting the results:
+
+- The available Products dataset does not contain product category information.
+- The initial order-to-session ratio should not be interpreted as an exact session conversion rate.
+- Some dashboard visualisations require further validation against the SQL results.
+- The device chart in the dashboard showed values that did not align with the verified SQL session counts. The SQL results should be used for device session reporting until the visualisation is corrected.
+- Monthly revenue figures combine the same calendar months across multiple years.
+- The 2012 and 2015 annual revenue figures cover partial years.
+- Product profitability figures should be interpreted carefully and checked against the underlying calculations. Profit figures should not be confused with profit after refunds.
+
+## 8. Conclusion
+
+This project demonstrates the use of Excel, MySQL, and Power BI to analyse e-commerce sales performance and customer behaviour.
+
+The analysis identified important patterns in revenue, product performance, website traffic, and refunds. It also highlighted areas where additional validation and deeper analysis would improve business reporting.
+
+The findings provide a starting point for data-driven decisions related to product management, marketing performance, and business profitability.
+
